@@ -79,7 +79,7 @@ android {
 
     namespace "com.volcanoalertsystemandr"
     defaultConfig {
-        applicationId "com.volcanoalertsystemandr"
+        applicationId "com.volcanoscolnsystem"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
