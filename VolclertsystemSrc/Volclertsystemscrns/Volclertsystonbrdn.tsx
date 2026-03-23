@@ -1,8 +1,8 @@
 import LinearGradient from 'react-native-linear-gradient';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 
-import React, { useState } from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, {useState} from 'react';
+import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Volclertsystlay from '../Volclertsystemcmpnt/Volclertsystlay';
 
 const volcLertOnboardingData = [
@@ -61,7 +61,17 @@ const Volclertsystonbrdn = () => {
   return (
     <Volclertsystlay>
       <View style={volcLertStyles.volcLertContainer}>
-        <Image source={volcLertOnboardingData[volcLertCurrIndex].image} />
+        <Image
+          source={volcLertOnboardingData[volcLertCurrIndex].image}
+          style={
+            volcLertCurrIndex === 0 && {
+              width: 190,
+              height: 190,
+              resizeMode: 'contain',
+              borderRadius: 52,
+            }
+          }
+        />
 
         <Text style={volcLertStyles.volcLertTitle}>
           {volcLertOnboardingData[volcLertCurrIndex].title}
@@ -71,16 +81,14 @@ const Volclertsystonbrdn = () => {
         </Text>
 
         <TouchableOpacity
-          style={{ width: '100%' }}
+          style={{width: '100%'}}
           onPress={volcLertHandleNext}
-          activeOpacity={0.8}
-        >
+          activeOpacity={0.8}>
           <LinearGradient
             colors={['#CF4E27', '#ED7635']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={volcLertStyles.volcLertButton}
-          >
+            start={{x: 0, y: 0}}
+            end={{x: 1, y: 0}}
+            style={volcLertStyles.volcLertButton}>
             <Text style={volcLertStyles.volcLertButtonText}>
               {volcLertOnboardingData[volcLertCurrIndex].buttonText}
             </Text>
@@ -126,7 +134,7 @@ const volcLertStyles = StyleSheet.create({
   volcLertDescription: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#E6B59F',
+    color: '#fefefe',
     textAlign: 'center',
     marginTop: 10,
     paddingHorizontal: 30,

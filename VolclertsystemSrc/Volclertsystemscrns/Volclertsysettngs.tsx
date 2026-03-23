@@ -28,7 +28,7 @@ const Volclertsysettngs = () => {
   const volcLertHandleShareMap = () => {
     Share.share({
       message:
-        'Check out the Volcano Alert System app! Explore volcanoes worldwide, test your knowledge, and create your own eruptions in one interactive learning experience!',
+        'Check out the VolcanosColn: System app! Explore volcanoes worldwide, test your knowledge, and create your own eruptions in one interactive learning experience!',
     })
       .then(result => {
         if (result.action === Share.sharedAction) {
