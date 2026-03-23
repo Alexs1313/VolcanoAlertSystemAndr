@@ -227,6 +227,7 @@ const Volclertsymap = () => {
             title={volcLertVolcano.name}>
             <Image
               source={require('../../elements/images/volclertsysmappin.png')}
+              style={{width: 50, height: 34, resizeMode: 'contain'}}
             />
           </Marker>
         ))}
