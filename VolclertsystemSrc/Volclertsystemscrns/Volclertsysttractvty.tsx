@@ -1,7 +1,7 @@
 import Volclertsystlay from '../Volclertsystemcmpnt/Volclertsystlay';
-import { useStore } from '../Volclertsystemstorg/volclertsystcntx';
+import {useStore} from '../Volclertsystemstorg/volclertsystcntx';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, {useMemo, useRef, useState} from 'react';
 import {
   Alert,
   Animated,
@@ -13,7 +13,7 @@ import {
   Vibration,
   View,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import LinearGradient from 'react-native-linear-gradient';
 
 type volcLertRiskOptionType = {
@@ -32,32 +32,32 @@ const volcLertRiskQuestions: volcLertRiskQuestionType[] = [
     id: 1,
     title: 'Volcano activity',
     options: [
-      { text: 'My volcano is active', points: 3 },
-      { text: 'My volcano is not active', points: 0 },
+      {text: 'My volcano is active', points: 3},
+      {text: 'My volcano is not active', points: 0},
     ],
   },
   {
     id: 2,
     title: 'Recent eruptions',
     options: [
-      { text: 'My volcano erupted within the last 50 years', points: 3 },
-      { text: 'My volcano has not erupted in the last 50 years', points: 0 },
+      {text: 'My volcano erupted within the last 50 years', points: 3},
+      {text: 'My volcano has not erupted in the last 50 years', points: 0},
     ],
   },
   {
     id: 3,
     title: 'Historical eruptions',
     options: [
-      { text: 'My volcano erupted within the last 200 years', points: 2 },
-      { text: 'My volcano has not erupted in the last 200 years', points: 0 },
+      {text: 'My volcano erupted within the last 200 years', points: 2},
+      {text: 'My volcano has not erupted in the last 200 years', points: 0},
     ],
   },
   {
     id: 4,
     title: 'Volcano height',
     options: [
-      { text: 'My volcano is higher than 3000 meters', points: 1 },
-      { text: 'My volcano is lower than 3000 meters', points: 0 },
+      {text: 'My volcano is higher than 3000 meters', points: 1},
+      {text: 'My volcano is lower than 3000 meters', points: 0},
     ],
   },
   {
@@ -68,23 +68,23 @@ const volcLertRiskQuestions: volcLertRiskQuestionType[] = [
         text: 'There are cities or populated areas near my volcano',
         points: 2,
       },
-      { text: 'There are no cities near my volcano', points: 0 },
+      {text: 'There are no cities near my volcano', points: 0},
     ],
   },
   {
     id: 6,
     title: 'Tectonic location',
     options: [
-      { text: 'My volcano is near a tectonic plate boundary', points: 2 },
-      { text: 'My volcano is not near a tectonic plate boundary', points: 0 },
+      {text: 'My volcano is near a tectonic plate boundary', points: 2},
+      {text: 'My volcano is not near a tectonic plate boundary', points: 0},
     ],
   },
   {
     id: 7,
     title: 'Explosive eruptions',
     options: [
-      { text: 'My volcano had strong explosive eruptions (VEI 4+)', points: 2 },
-      { text: 'My volcano did not have strong explosive eruptions', points: 0 },
+      {text: 'My volcano had strong explosive eruptions (VEI 4+)', points: 2},
+      {text: 'My volcano did not have strong explosive eruptions', points: 0},
     ],
   },
   {
@@ -95,15 +95,15 @@ const volcLertRiskQuestions: volcLertRiskQuestionType[] = [
         text: 'My volcano has a large crater or caldera (over 1 km)',
         points: 1,
       },
-      { text: 'My volcano has a small crater', points: 0 },
+      {text: 'My volcano has a small crater', points: 0},
     ],
   },
   {
     id: 9,
     title: 'Seismic activity',
     options: [
-      { text: 'There is seismic activity near my volcano', points: 2 },
-      { text: 'There is no seismic activity near my volcano', points: 0 },
+      {text: 'There is seismic activity near my volcano', points: 2},
+      {text: 'There is no seismic activity near my volcano', points: 0},
     ],
   },
   {
@@ -114,14 +114,14 @@ const volcLertRiskQuestions: volcLertRiskQuestionType[] = [
         text: 'There are hot springs or fumaroles near my volcano',
         points: 1,
       },
-      { text: 'There are no hot springs near my volcano', points: 0 },
+      {text: 'There are no hot springs near my volcano', points: 0},
     ],
   },
 ];
 
 const Volclertsysttractvty = () => {
   const navigation = useNavigation<any>();
-  const { volcLertVibration } = useStore();
+  const {volcLertVibration} = useStore();
   const [volcLertQuestionIndex, setVolcLertQuestionIndex] = useState(0);
   const [volcLertTotalRiskScore, setVolcLertTotalRiskScore] = useState(0);
   const [volcLertSelectedOptionIndex, setVolcLertSelectedOptionIndex] =
@@ -164,7 +164,7 @@ const Volclertsysttractvty = () => {
 
   const volcLertHandleMissingOptionFeedback = () => {
     if (volcLertVibration) {
-      Vibration.vibrate(30);
+      Vibration.vibrate(130);
     }
 
     Animated.sequence([
@@ -250,8 +250,7 @@ const Volclertsysttractvty = () => {
           <TouchableOpacity
             style={styles.volcLertTopIconButton}
             onPress={volcLertHandleBack}
-            activeOpacity={0.8}
-          >
+            activeOpacity={0.8}>
             <Image
               source={require('../../elements/images/volclertsyoback.png')}
             />
@@ -259,8 +258,7 @@ const Volclertsysttractvty = () => {
 
           <TouchableOpacity
             onPress={volcLertHandleOpenSettings}
-            activeOpacity={0.8}
-          >
+            activeOpacity={0.8}>
             <Image
               source={require('../../elements/images/volclertsysett.png')}
             />
@@ -296,8 +294,7 @@ const Volclertsysttractvty = () => {
                         volcLertOption.points,
                       )
                     }
-                    activeOpacity={0.85}
-                  >
+                    activeOpacity={0.85}>
                     <Text style={styles.volcLertOptionText}>
                       {volcLertOption.text}
                     </Text>
@@ -308,20 +305,17 @@ const Volclertsysttractvty = () => {
 
             <Animated.View
               style={{
-                transform: [{ translateX: volcLertShakeAnim }],
-              }}
-            >
+                transform: [{translateX: volcLertShakeAnim}],
+              }}>
               <TouchableOpacity
                 style={styles.volcLertPrimaryButtonWrap}
                 onPress={volcLertHandleNext}
-                activeOpacity={0.85}
-              >
+                activeOpacity={0.85}>
                 <LinearGradient
                   colors={['#CF4E27', '#ED7635']}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={styles.volcLertPrimaryButton}
-                >
+                  start={{x: 0, y: 0}}
+                  end={{x: 1, y: 0}}
+                  style={styles.volcLertPrimaryButton}>
                   <Text style={styles.volcLertPrimaryButtonText}>Next</Text>
                 </LinearGradient>
               </TouchableOpacity>
@@ -335,10 +329,9 @@ const Volclertsysttractvty = () => {
             />
             <LinearGradient
               colors={['#612F47', '#8A3844', '#B13D2F']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.volcLertResultCard}
-            >
+              start={{x: 0, y: 0}}
+              end={{x: 1, y: 0}}
+              style={styles.volcLertResultCard}>
               <View style={styles.volcLertResultCardContent}>
                 <Text style={styles.volcLertResultLabel}>Your volcano has</Text>
                 <Text style={styles.volcLertResultValue}>
@@ -351,14 +344,12 @@ const Volclertsysttractvty = () => {
               <TouchableOpacity
                 style={styles.volcLertShareButtonWrap}
                 onPress={volcLertHandleShareResult}
-                activeOpacity={0.85}
-              >
+                activeOpacity={0.85}>
                 <LinearGradient
                   colors={['#CF4E27', '#ED7635']}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={styles.volcLertShareButton}
-                >
+                  start={{x: 0, y: 0}}
+                  end={{x: 1, y: 0}}
+                  style={styles.volcLertShareButton}>
                   <Text style={styles.volcLertShareButtonText}>
                     Share the result
                   </Text>
@@ -370,14 +361,12 @@ const Volclertsysttractvty = () => {
 
               <TouchableOpacity
                 onPress={volcLertHandleRestart}
-                activeOpacity={0.85}
-              >
+                activeOpacity={0.85}>
                 <LinearGradient
                   colors={['#CF4E27', '#ED7635']}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={styles.volcLertRestartButton}
-                >
+                  start={{x: 0, y: 0}}
+                  end={{x: 1, y: 0}}
+                  style={styles.volcLertRestartButton}>
                   <Image
                     source={require('../../elements/images/volclertsysrel.png')}
                   />

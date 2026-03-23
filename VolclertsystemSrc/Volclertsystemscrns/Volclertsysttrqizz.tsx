@@ -1,8 +1,8 @@
 import Volclertsystlay from '../Volclertsystemcmpnt/Volclertsystlay';
 
-import { useStore } from '../Volclertsystemstorg/volclertsystcntx';
+import {useStore} from '../Volclertsystemstorg/volclertsystcntx';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, {useMemo, useRef, useState} from 'react';
 import {
   Alert,
   Animated,
@@ -14,7 +14,7 @@ import {
   Vibration,
   View,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import LinearGradient from 'react-native-linear-gradient';
 
 type volcLertQuizOptionType = {
@@ -33,70 +33,70 @@ const volcLertQuizQuestions: volcLertQuizQuestionType[] = [
     id: 1,
     question: "What is magma called when it reaches the Earth's surface?",
     options: [
-      { text: 'Rock', isCorrect: false },
-      { text: 'Ash', isCorrect: false },
-      { text: 'Lava', isCorrect: true },
-      { text: 'Gas', isCorrect: false },
+      {text: 'Rock', isCorrect: false},
+      {text: 'Ash', isCorrect: false},
+      {text: 'Lava', isCorrect: true},
+      {text: 'Gas', isCorrect: false},
     ],
   },
   {
     id: 2,
     question: 'Which volcano destroyed Pompeii in 79 AD?',
     options: [
-      { text: 'Mount Etna', isCorrect: false },
-      { text: 'Mount Vesuvius', isCorrect: true },
-      { text: 'Mount Fuji', isCorrect: false },
-      { text: 'Mount Rainier', isCorrect: false },
+      {text: 'Mount Etna', isCorrect: false},
+      {text: 'Mount Vesuvius', isCorrect: true},
+      {text: 'Mount Fuji', isCorrect: false},
+      {text: 'Mount Rainier', isCorrect: false},
     ],
   },
   {
     id: 3,
     question: 'Which country has the most active volcanoes?',
     options: [
-      { text: 'Japan', isCorrect: false },
-      { text: 'Indonesia', isCorrect: true },
-      { text: 'Italy', isCorrect: false },
-      { text: 'Mexico', isCorrect: false },
+      {text: 'Japan', isCorrect: false},
+      {text: 'Indonesia', isCorrect: true},
+      {text: 'Italy', isCorrect: false},
+      {text: 'Mexico', isCorrect: false},
     ],
   },
   {
     id: 4,
     question: 'What is the Pacific Ring of Fire?',
     options: [
-      { text: 'A volcanic island', isCorrect: false },
-      { text: 'A region with many volcanoes', isCorrect: true },
-      { text: 'A lava lake', isCorrect: false },
-      { text: 'A mountain chain', isCorrect: false },
+      {text: 'A volcanic island', isCorrect: false},
+      {text: 'A region with many volcanoes', isCorrect: true},
+      {text: 'A lava lake', isCorrect: false},
+      {text: 'A mountain chain', isCorrect: false},
     ],
   },
   {
     id: 5,
     question: 'What type of volcano is Mount Fuji?',
     options: [
-      { text: 'Shield volcano', isCorrect: false },
-      { text: 'Stratovolcano', isCorrect: true },
-      { text: 'Cinder cone', isCorrect: false },
-      { text: 'Lava dome', isCorrect: false },
+      {text: 'Shield volcano', isCorrect: false},
+      {text: 'Stratovolcano', isCorrect: true},
+      {text: 'Cinder cone', isCorrect: false},
+      {text: 'Lava dome', isCorrect: false},
     ],
   },
   {
     id: 6,
     question: 'What can volcanic ash affect during eruptions?',
     options: [
-      { text: 'Only the ground', isCorrect: false },
-      { text: 'Air travel', isCorrect: true },
-      { text: 'Ocean temperature', isCorrect: false },
-      { text: 'Underground caves', isCorrect: false },
+      {text: 'Only the ground', isCorrect: false},
+      {text: 'Air travel', isCorrect: true},
+      {text: 'Ocean temperature', isCorrect: false},
+      {text: 'Underground caves', isCorrect: false},
     ],
   },
   {
     id: 7,
     question: 'Which gas is commonly released during eruptions?',
     options: [
-      { text: 'Nitrogen', isCorrect: false },
-      { text: 'Sulfur dioxide', isCorrect: true },
-      { text: 'Oxygen', isCorrect: false },
-      { text: 'Hydrogen', isCorrect: false },
+      {text: 'Nitrogen', isCorrect: false},
+      {text: 'Sulfur dioxide', isCorrect: true},
+      {text: 'Oxygen', isCorrect: false},
+      {text: 'Hydrogen', isCorrect: false},
     ],
   },
   {
@@ -104,30 +104,30 @@ const volcLertQuizQuestions: volcLertQuizQuestionType[] = [
     question:
       'Which volcano erupted in 2010 and disrupted air travel in Europe?',
     options: [
-      { text: 'Eyjafjallajokull', isCorrect: true },
-      { text: 'Etna', isCorrect: false },
-      { text: 'Kilauea', isCorrect: false },
-      { text: 'Kilimanjaro', isCorrect: false },
+      {text: 'Eyjafjallajokull', isCorrect: true},
+      {text: 'Etna', isCorrect: false},
+      {text: 'Kilauea', isCorrect: false},
+      {text: 'Kilimanjaro', isCorrect: false},
     ],
   },
   {
     id: 9,
     question: 'What is a pyroclastic flow?',
     options: [
-      { text: 'Slow lava river', isCorrect: false },
-      { text: 'Hot gas and ash moving fast', isCorrect: true },
-      { text: 'Water near a volcano', isCorrect: false },
-      { text: 'Smoke from magma', isCorrect: false },
+      {text: 'Slow lava river', isCorrect: false},
+      {text: 'Hot gas and ash moving fast', isCorrect: true},
+      {text: 'Water near a volcano', isCorrect: false},
+      {text: 'Smoke from magma', isCorrect: false},
     ],
   },
   {
     id: 10,
     question: 'Where are most volcanoes located?',
     options: [
-      { text: 'In deserts', isCorrect: false },
-      { text: 'Near tectonic plate boundaries', isCorrect: true },
-      { text: 'In forests', isCorrect: false },
-      { text: 'Near rivers', isCorrect: false },
+      {text: 'In deserts', isCorrect: false},
+      {text: 'Near tectonic plate boundaries', isCorrect: true},
+      {text: 'In forests', isCorrect: false},
+      {text: 'Near rivers', isCorrect: false},
     ],
   },
 ];
@@ -147,7 +147,7 @@ const volcLertGetLevel = (volcLertScore: number) => {
 
 const Volclertsysttrqizz = () => {
   const navigation = useNavigation<any>();
-  const { volcLertVibration } = useStore();
+  const {volcLertVibration} = useStore();
   const [volcLertQuestionIndex, setVolcLertQuestionIndex] = useState(0);
   const [volcLertScore, setVolcLertScore] = useState(0);
   const [volcLertSelectedOptionIndex, setVolcLertSelectedOptionIndex] =
@@ -175,7 +175,7 @@ const Volclertsysttrqizz = () => {
 
   const volcLertHandleMissingOptionFeedback = () => {
     if (volcLertVibration) {
-      Vibration.vibrate(30);
+      Vibration.vibrate(130);
     }
 
     Animated.sequence([
@@ -259,8 +259,7 @@ const Volclertsysttrqizz = () => {
           <TouchableOpacity
             style={styles.volcLertTopIconButton}
             onPress={volcLertHandleBack}
-            activeOpacity={0.8}
-          >
+            activeOpacity={0.8}>
             <Image
               source={require('../../elements/images/volclertsyoback.png')}
             />
@@ -268,8 +267,7 @@ const Volclertsysttrqizz = () => {
 
           <TouchableOpacity
             onPress={volcLertHandleOpenSettings}
-            activeOpacity={0.8}
-          >
+            activeOpacity={0.8}>
             <Image
               source={require('../../elements/images/volclertsysett.png')}
             />
@@ -307,8 +305,7 @@ const Volclertsysttrqizz = () => {
                       styles.volcLertOptionButton,
                       volcLertSelectedOptionIndex === volcLertIndex &&
                         styles.volcLertOptionButtonActive,
-                    ]}
-                  >
+                    ]}>
                     <Text style={styles.volcLertOptionText}>
                       {volcLertOption.text}
                     </Text>
@@ -319,20 +316,17 @@ const Volclertsysttrqizz = () => {
 
             <Animated.View
               style={{
-                transform: [{ translateX: volcLertShakeAnim }],
-              }}
-            >
+                transform: [{translateX: volcLertShakeAnim}],
+              }}>
               <TouchableOpacity
                 style={styles.volcLertNextButtonWrap}
                 onPress={volcLertHandleNext}
-                activeOpacity={0.85}
-              >
+                activeOpacity={0.85}>
                 <LinearGradient
                   colors={['#CF4E27', '#ED7635']}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={styles.volcLertNextButton}
-                >
+                  start={{x: 0, y: 0}}
+                  end={{x: 1, y: 0}}
+                  style={styles.volcLertNextButton}>
                   <Text style={styles.volcLertNextButtonText}>Next</Text>
                 </LinearGradient>
               </TouchableOpacity>
@@ -347,10 +341,9 @@ const Volclertsysttrqizz = () => {
 
             <LinearGradient
               colors={['#612F47', '#8A3844', '#B13D2F']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.volcLertResultCard}
-            >
+              start={{x: 0, y: 0}}
+              end={{x: 1, y: 0}}
+              style={styles.volcLertResultCard}>
               <View style={styles.volcLertResultCardContent}>
                 <Text style={styles.volcLertProgressText}>
                   {volcLertQuizQuestions.length}/{volcLertQuizQuestions.length}{' '}
@@ -368,14 +361,12 @@ const Volclertsysttrqizz = () => {
               <TouchableOpacity
                 style={styles.volcLertShareButtonWrap}
                 onPress={volcLertHandleShareResult}
-                activeOpacity={0.85}
-              >
+                activeOpacity={0.85}>
                 <LinearGradient
                   colors={['#CF4E27', '#ED7635']}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={styles.volcLertShareButton}
-                >
+                  start={{x: 0, y: 0}}
+                  end={{x: 1, y: 0}}
+                  style={styles.volcLertShareButton}>
                   <Text style={styles.volcLertShareButtonText}>
                     Share the result
                   </Text>
@@ -387,14 +378,12 @@ const Volclertsysttrqizz = () => {
 
               <TouchableOpacity
                 onPress={volcLertHandleRestart}
-                activeOpacity={0.85}
-              >
+                activeOpacity={0.85}>
                 <LinearGradient
                   colors={['#CF4E27', '#ED7635']}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={styles.volcLertRestartButton}
-                >
+                  start={{x: 0, y: 0}}
+                  end={{x: 1, y: 0}}
+                  style={styles.volcLertRestartButton}>
                   <Image
                     source={require('../../elements/images/volclertsysrel.png')}
                   />
